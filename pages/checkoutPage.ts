@@ -6,6 +6,11 @@ export default class CheckoutPage {
   // checkout step headings locator
   checkoutStepHeadings: Locator;
 
+  //cart count,login link and register link locators
+  shoppingCartCount: Locator;
+  loginLink: Locator;
+  registerLink: Locator;
+
   // Billing Address Locators
   billingAddressHeading: Locator;
   firstNameField: Locator;
@@ -83,6 +88,9 @@ export default class CheckoutPage {
       name: "Billing Address",
       exact: true,
     });
+    this.shoppingCartCount = page.locator(".cart-qty");
+    this.loginLink = page.getByRole("link", { name: "Log in", exact: true });
+    this.registerLink = page.getByRole("link", { name: "Register", exact: true });
     this.firstNameField = page.locator("#BillingNewAddress_FirstName");
     this.lastNameField = page.locator("#BillingNewAddress_LastName");
     this.emailField = page.locator("#BillingNewAddress_Email");

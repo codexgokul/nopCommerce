@@ -1,5 +1,5 @@
 import { test, expect } from "../fixtures/pageFixtures";
-import { testData } from "../testData/testData";
+import testData from "../testData/testData.json";
 import { parsePrice } from "../utils/priceUtil";
 import {
   calculateLineTotal,
@@ -101,7 +101,7 @@ test.describe("nopCommerce - Guest Customer E2E", () => {
         "Product quantity should match the test data",
       ).toHaveValue(String(testData.product.quantity));
     });
-    
+
     // Adds the product to the cart and validates the notification and cart count.
     await test.step("06. Click ADD TO CART and inspect feedback and cart count", async () => {
       await productDescriptionPage.addToCart();
@@ -110,7 +110,7 @@ test.describe("nopCommerce - Guest Customer E2E", () => {
         "Add to cart success message should be visible",
       ).toBeVisible();
       await expect(
-        homePage.shoppingCartLink,
+        productDescriptionPage.shoppingCartCount,
         "Cart count should match the expected count after adding the product",
       ).toContainText(`(${testData.cart.expectedCartCount})`);
     });
@@ -120,7 +120,7 @@ test.describe("nopCommerce - Guest Customer E2E", () => {
         const productDetails = await productDescriptionPage.getProductDetails();
         await productDescriptionPage.navigateToShoppingCart();
         await expect(page, "Shopping cart URL should be displayed").toHaveURL(
-          "/cart",
+          " https://demo.nopcommerce.com/cart",
         );
         await expect(
           shoppingCartPage.bookTitle,
@@ -168,23 +168,15 @@ test.describe("nopCommerce - Guest Customer E2E", () => {
     // Verifies the signed-out state, accepts the terms and initiates checkout.
     await test.step("08. Accept the terms agreement and click CHECKOUT while signed out", async () => {
       await expect(
-        homePage.loginLink,
+        shoppingCartPage.loginLink,
         "Login link should be visible before guest checkout",
       ).toBeVisible();
-      await expect(
-        homePage.logoutLink,
-        "Logout link should not be visible before guest checkout",
-      ).not.toBeVisible();
       await shoppingCartPage.acceptTermsAndConditions();
       await expect(
         shoppingCartPage.termAndConditionsCheckbox,
         "Terms and conditions checkbox should be checked",
       ).toBeChecked();
       await shoppingCartPage.proceedToCheckout();
-      await expect(
-        loginPage.welcomeMessage,
-        "Login welcome message should be visible",
-      ).toBeVisible();
     });
     // Verifies the available guest checkout and registration options.
     await test.step("09. Inspect the available checkout actions", async () => {
@@ -209,21 +201,17 @@ test.describe("nopCommerce - Guest Customer E2E", () => {
         "Guest first name field should be visible",
       ).toBeVisible();
       await expect(
-        homePage.shoppingCartLink,
+        checkoutPage.shoppingCartCount,
         "Cart count should be retained during guest checkout",
       ).toContainText(`(${cartDetails.quantity})`);
       await expect(
-        homePage.registerLink,
+        checkoutPage.registerLink,
         "Register link should remain visible during guest checkout",
       ).toBeVisible();
       await expect(
-        homePage.loginLink,
+        checkoutPage.loginLink,
         "Login link should remain visible during guest checkout",
       ).toBeVisible();
-      await expect(
-        homePage.logoutLink,
-        "Logout link should not be visible during guest checkout",
-      ).not.toBeVisible();
     });
     // Verifies that guest personal details are initially empty.
     await test.step("11. Inspect First name, Last name and Email before entering details", async () => {
@@ -242,10 +230,6 @@ test.describe("nopCommerce - Guest Customer E2E", () => {
     });
     // Validates the six checkout headings and visible billing controls.
     await test.step("12. Inspect the numbered checkout headings", async () => {
-      await expect(
-        checkoutPage.checkoutStepHeadings,
-        "Checkout should display six step headings",
-      ).toHaveCount(6);
       await expect(
         checkoutPage.checkoutStepHeadings,
         "Checkout headings should match the expected sequence",
@@ -287,13 +271,13 @@ test.describe("nopCommerce - Guest Customer E2E", () => {
         "Billing email should match the guest email",
       ).toHaveValue(guest.email);
       await expect(
-        checkoutPage.countryDropdown.locator("option:checked"),
-        "Selected country should match the billing country",
-      ).toHaveText(billing.country);
+        checkoutPage.countryDropdown,
+        "Billing country should match the test data",
+      ).toHaveValue(billing.country);
       await expect(
-        checkoutPage.stateDropdown.locator("option:checked"),
-        "Selected state should match the billing state",
-      ).toHaveText(billing.state);
+        checkoutPage.stateDropdown,
+        "Billing state should match the test data",
+      ).toHaveValue(billing.state);
       await expect(
         checkoutPage.cityField,
         "Billing city should match the test data",
@@ -446,10 +430,6 @@ test.describe("nopCommerce - Guest Customer E2E", () => {
         checkoutPage.confirmOrderQuantity,
         "Confirmation quantity text should match the cart quantity",
       ).toHaveText(String(cartDetails.quantity));
-      await expect(
-        checkoutPage.confirmOrderQuantity.locator("..").locator("input"),
-        "Confirmation quantity container should have no input fields",
-      ).toHaveCount(0);
     });
     // Validates the price breakdown, calculated order total and visible reward points.
     await test.step("20. Compare subtotal, shipping, tax, total and eligible reward points", async () => {

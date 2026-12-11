@@ -12,6 +12,8 @@ export default class RegistrationPage {
   password: Locator;
   confirmPassword: Locator;
   // Registration Action Locators
+  myAccountLink: Locator;
+  logoutLink: Locator;
   registerButton: Locator;
   registrationSuccessMessage: Locator;
   continueButton: Locator;
@@ -33,6 +35,14 @@ export default class RegistrationPage {
       exact: true,
     });
     // Registration Action Locators
+    this.myAccountLink = page.getByRole("link", {
+      name: "My account",
+      exact: true,
+    });
+    this.logoutLink = page.getByRole("link", {
+      name: "Logout",
+      exact: true,
+    });
     this.registerButton = page.getByRole("button", {
       name: "Register",
       exact: true,

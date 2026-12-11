@@ -5,6 +5,9 @@ export default class ShoppingCartPage {
   page: Page;
   //shoppingCartLink
   shoppingCartCount: Locator;
+  // loginLink and registerLink locators for guest checkout verification
+  loginLink: Locator
+  registerLink: Locator;
 
   // Product Details Locators
   bookImage: Locator;
@@ -27,6 +30,9 @@ export default class ShoppingCartPage {
   // @param page - Playwright Page instance provided by the fixture.
   constructor(page: Page) {
     this.page = page;
+    // loginLink and registerLink locators for guest checkout verification
+    this.loginLink = page.getByRole("link", { name: "Log in", exact: true });
+    this.registerLink = page.getByRole("link", { name: "Register", exact: true });
     //shoppingCartCount
     this.shoppingCartCount = page.locator("span.cart-qty");
     // Product Details Locators

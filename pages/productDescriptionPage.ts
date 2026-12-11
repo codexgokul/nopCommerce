@@ -13,10 +13,22 @@ export default class ProductDescriptionPage {
   // Shopping Cart and Notification Locators
   shoppingCart: Locator;
   addToCartSuccessMessage: Locator;
+  shoppingCartCount: Locator;
+  // Navigation Locators
+  registerLink: Locator;
+  loginLink: Locator;
+
   // Initializes the product details and shopping cart locators.
   // @param page - Playwright Page instance provided by the fixture.
   constructor(page: Page) {
     this.page = page;
+    //Navigation Locators
+    this.registerLink = page.getByRole("link", {
+      name: "Register",
+    });
+    this.loginLink = page.getByRole("link", {
+      name: "Login",
+    });
     // Product Details Locators
     this.bookTitle = page.locator(".product-name h1");
     this.bookImage = page.locator('.gallery img[id^="main-product-img-"]');
@@ -36,6 +48,7 @@ export default class ProductDescriptionPage {
       "The product has been added to your shopping cart",
       { exact: true },
     );
+    this.shoppingCartCount = page.locator(".cart-qty");
   }
   // Captures the displayed product details dynamically.
   // @returns An object containing the product title, SKU, price,
